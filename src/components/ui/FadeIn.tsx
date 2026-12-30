@@ -11,7 +11,7 @@ type FadeInProps = {
 export function FadeIn({ children, delay = 0, className = "" }: FadeInProps) {
   return (
     <motion.div
-      className= {'w-full ${className}'}
+      className={`w-full ${className}`}
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-80px" }}

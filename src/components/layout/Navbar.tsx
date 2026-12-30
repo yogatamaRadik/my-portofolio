@@ -31,14 +31,12 @@ export function Navbar() {
   }, []);
 
   useEffect(() => {
-    if (pathname !== "/") {
-      setActiveSection("");
-      return;
-    }
+    if (pathname !== "/") return;
 
-    const sections = NAV_LINKS.map((link) =>
-      document.querySelector(link.href.replace("/", ""))
-    );
+    const sections = [
+      document.querySelector("#hero"),
+      ...NAV_LINKS.map((link) => document.querySelector(link.href.replace("/", ""))),
+    ];
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -59,9 +57,9 @@ export function Navbar() {
   }, [pathname]);
 
   const linkClasses = (href: string) => {
-    const isActive = activeSection === href;
-    return `relative text-sm transition-colors after:absolute after:-bottom-1 after:left-0 after:h-px after:bg-zinc-950 after:transition-all after:duration-300 dark:after:bg-zinc-50 ${isActive
-      ? "font-semibold text-zinc-950 after:w-full dark:text-zinc-50"
+    const isActive = pathname === "/" && activeSection === href;
+    return `relative text-sm transition-colors after:absolute after:-bottom-1 after:left-0 after:h-px after:bg-accent after:transition-all after:duration-300 ${isActive
+      ? "font-semibold text-accent after:w-full"
       : "text-zinc-600 after:w-0 hover:text-zinc-950 hover:after:w-full dark:text-zinc-400 dark:hover:text-zinc-50"
       }`;
   };

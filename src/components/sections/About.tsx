@@ -6,8 +6,8 @@ import { Container } from "@/components/ui/Container";
 export function About() {
   return (
     <section id="about" className="border-t border-black/[.10] bg-zinc-50 dark:border-white/[.250] dark:bg-zinc-900/40">
-        <Container className="py-28">
-          <div className="font-display mx-auto max-w-3xl px-6 py-20">
+        <Container size="narrow" className="font-display py-24">
+          <div>
             <SectionHeading eyebrow="01" title="About" />
             <FadeIn>
             <p className="mt-6 max-w-2xl text-lg leading-7 text-zinc-600 dark:text-zinc-400">
@@ -21,7 +21,7 @@ export function About() {
             <FadeIn>
             <Link
               href="/about"
-              className="mt-4 inline-block text-sm font-medium text-zinc-950 underline underline-offset-4 dark:text-zinc-50"
+              className="mt-4 inline-block text-sm font-medium text-accent underline underline-offset-4"
             >
               View more about me
             </Link>
@@ -33,7 +33,7 @@ export function About() {
                 href="/resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-zinc-950 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-zinc-800 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
+                className="inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-accent-foreground transition-all hover:brightness-110"
               >
                 View My CV
               </a>

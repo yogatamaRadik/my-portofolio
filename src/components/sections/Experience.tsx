@@ -7,14 +7,14 @@ import { Container } from "@/components/ui/Container";
 export function Experience() {
   return (
     <section id="experience" className="border-t border-black/[.08] dark:border-white/[.250]">
-        <Container size="narrow" className="font-display py-20">
+        <Container size="narrow" className="font-display py-24">
           <SectionHeading eyebrow="02" title="Experiences" />
 
           <ol className="mt-10 space-y-10">
             {EXPERIENCE.map((item, index) => (
             <FadeIn key={item.slug} delay={index * 0.1} className="h-full">
               <li key={item.slug} className="relative pl-8">
-                <span className="absolute left-0 top-1.5 h-2.5 w-2.5 rounded-full bg-zinc-950 dark:bg-zinc-50" />
+                <span className="absolute left-0 top-1.5 h-2.5 w-2.5 rounded-full bg-accent shadow-[0_0_10px_var(--accent)]" />
 
                 {index < EXPERIENCE.length - 1 && (
                   <span className="absolute left-[4.5px] top-4 h-full w-px bg-black/[.08] dark:bg-white/[.145]" />
@@ -34,7 +34,7 @@ export function Experience() {
                 </p>
                 <Link
                   href={`/experience/${item.slug}`}
-                  className="mt-2 inline-block text-sm font-medium text-zinc-950 underline underline-offset-4 dark:text-zinc-50"
+                  className="mt-2 inline-block text-sm font-medium text-accent underline underline-offset-4"
                 >
                   View more
                 </Link>

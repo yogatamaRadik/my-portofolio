@@ -1,11 +1,12 @@
 type ContainerProps = {
   children: React.ReactNode;
   className?: string;
-  size?: "narrow" | "default" | "wide";
+  size?: "narrow" | "medium" | "default" | "wide";
 };
 
 const SIZES = {
   narrow: "max-w-3xl",
+  medium: "max-w-5xl",
   default: "max-w-7xl",
   wide: "max-w-[96rem]",
 };
