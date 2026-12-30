@@ -34,7 +34,7 @@ export function Hero() {
             {/* Text column */}
             <div className="flex flex-col items-center text-center sm:items-start sm:text-left">
               <p className="font-mono text-sm tracking-widest text-accent">
-                {"// HELLO, I'M"}
+                {"HELLO, I'M"}
               </p>
               <h1 className="mt-3 text-5xl font-bold leading-[1.05] tracking-tight text-zinc-950 dark:text-zinc-50 sm:text-6xl">
                 Yogatama
@@ -43,7 +43,6 @@ export function Hero() {
               </h1>
               <p className="mt-5 text-lg text-zinc-700 dark:text-zinc-300">
                 <span className="font-semibold text-accent">Mechatronics Engineer</span>{" "}
-                — CNC, PLC &amp; Industrial Automation
               </p>
               <p className="mt-3 max-w-md text-zinc-600 dark:text-zinc-400">
                 Building intelligent hardware, automated systems, and precision
