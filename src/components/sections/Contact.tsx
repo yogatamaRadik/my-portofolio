@@ -21,7 +21,7 @@ export function Contact() {
   return (
     <section id="contact" className="border-t border-black/[.08] dark:border-white/[.250]">
       <FadeIn>
-      <Container size="narrow" className="font-display py-20">
+      <Container size="narrow" className="font-display py-24">
         <SectionHeading eyebrow="06" title="Get in Touch with Me!" />
 
        <p className="mt-4 max-w-md text-lg text-zinc-600 dark:text-zinc-400">
@@ -37,7 +37,7 @@ export function Contact() {
               href={href}
               target={label !== "Email" ? "_blank" : undefined}
               rel={label !== "Email" ? "noopener noreferrer" : undefined}
-              className="flex items-center gap-2 rounded-full border border-black/[.08] px-5 py-2.5 text-sm font-medium text-zinc-950 transition-colors hover:bg-black/[.04] dark:border-white/[.145] dark:text-zinc-50 dark:hover:bg-white/[.06]"
+              className="flex items-center gap-2 rounded-full border border-black/[.08] px-5 py-2.5 text-sm font-medium text-zinc-950 transition-colors hover:border-accent hover:text-accent dark:border-white/[.145] dark:text-zinc-50"
             >
               {Icon && <Icon className="h-4 w-4" />}
               {label}

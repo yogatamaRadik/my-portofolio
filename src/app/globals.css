@@ -4,11 +4,29 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  /* Accent: darker cyan in light mode for readable contrast on white */
+  --accent: #0891b2;
+  --accent-foreground: #ffffff;
+  --accent-soft: rgba(8, 145, 178, 0.12);
+  --grid-line: rgba(8, 145, 178, 0.08);
+}
+
+.dark {
+  --background: #0a0a0a;
+  --foreground: #ededed;
+  /* Accent: electric cyan in dark mode */
+  --accent: #22d3ee;
+  --accent-foreground: #09090b;
+  --accent-soft: rgba(34, 211, 238, 0.12);
+  --grid-line: rgba(34, 211, 238, 0.06);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-soft: var(--accent-soft);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --font-display: var(--font-display);
@@ -17,17 +35,32 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
 }
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+::selection {
+  background: var(--accent);
+  color: var(--accent-foreground);
 }
 
-.dark {
-  --background: #0a0a0a;
-  --foreground: #ededed;
+section[id] {
+  scroll-margin-top: 4rem;
+}
+
+/* Blueprint grid background (fades out toward the edges) */
+.bg-blueprint {
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size:
+    96px 96px,
+    96px 96px,
+    24px 24px,
+    24px 24px;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
 }
 
 @keyframes text-shimmer {
@@ -44,8 +77,8 @@ body {
     90deg,
     #18181b 0%,
     #18181b 40%,
-    #60a5fa 50%,
-    #a855f7 55%,
+    #0891b2 50%,
+    #22d3ee 55%,
     #18181b 65%,
     #18181b 100%
   );
@@ -62,8 +95,8 @@ body {
     90deg,
     #fafafa 0%,
     #fafafa 40%,
-    #60a5fa 50%,
-    #a855f7 55%,
+    #22d3ee 50%,
+    #67e8f9 55%,
     #fafafa 65%,
     #fafafa 100%
   );
@@ -81,14 +114,10 @@ body {
 @keyframes text-glow {
   0%,
   100% {
-    text-shadow:
-      0 0 8px rgba(96, 165, 250, 0.6),
-      0 0 20px rgba(168, 85, 247, 0.4);
+    text-shadow: 0 0 8px rgba(34, 211, 238, 0.4);
   }
   50% {
-    text-shadow:
-      0 0 16px rgba(96, 165, 250, 0.9),
-      0 0 32px rgba(168, 85, 247, 0.7);
+    text-shadow: 0 0 18px rgba(34, 211, 238, 0.7);
   }
 }
 

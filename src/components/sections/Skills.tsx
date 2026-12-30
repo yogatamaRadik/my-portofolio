@@ -67,13 +67,13 @@ const SKILLS: SkillGroup[] = [
 export function Skills() {
   return (
     <section id="skills" className="border-t border-black/[.08] dark:border-white/[.250]">
-        <Container size="narrow" className="font-display py-28">
+        <Container size="narrow" className="font-display py-24">
           <SectionHeading eyebrow="04" title="Skills" />
 
           <div className="mt-10 space-y-8">
             {SKILLS.map((group, index) => (
-            <FadeIn key={'${group.category} ${group.items}'} delay={index * 0.1} className="h-full">
-              <div key={group.category}>
+            <FadeIn key={group.category} delay={index * 0.1} className="h-full">
+              <div>
                 <h3 className="text-sm font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-500">
                   {group.category}
                 </h3>
@@ -81,7 +81,7 @@ export function Skills() {
                   {group.items.map((item) => (
                     <span
                       key={item}
-                      className="rounded-full border border-black/[.08] px-4 py-1 text-sm text-zinc-700 dark:border-white/[.200] dark:text-zinc-300"
+                      className="rounded-full border border-black/[.08] px-4 py-1 text-sm text-zinc-700 transition-colors hover:border-accent hover:text-accent dark:border-white/[.200] dark:text-zinc-300"
                     >
                       {item}
                     </span>

@@ -64,7 +64,7 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={isPending}
-        className="rounded-full bg-zinc-950 px-5 py-2.5 text-sm font-medium text-white transition-all hover:scale-105 hover:bg-zinc-800 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
+        className="rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-accent-foreground transition-all hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50"
       >
         {isPending ? "Sending..." : "Send message"}
       </button>
